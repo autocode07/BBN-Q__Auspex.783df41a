@@ -1,0 +1,13 @@
+*checkpoint.ipynb
+*.pyc
+*.xml
+*.html
+*.h5
+data/*
+doc/_build/*
+doc/make.bat
+config/config.json
+*.egg-info*
+*.dll
+*.log
+*.prof

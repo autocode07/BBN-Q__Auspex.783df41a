@@ -1,0 +1,5 @@
+{
+	"InstrumentLibraryFile": "/my/path/to/Instruments.json",
+	"SweepLibraryFile": "/my/path/to/Sweeps.json",
+	"MeasurementLibraryFile": "/my/path/to/Measurements.json"
+}
