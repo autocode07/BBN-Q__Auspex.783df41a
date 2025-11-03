@@ -67,9 +67,9 @@ class ExpProgressBar(object):
         self.bars   = []
         for i in range(self.num):
             if self.notebook:
-                self.bars.append(tqdm_notebook(total=self.totals[i]/self.chunk_sizes[i]))
-            else:
                 self.bars.append(tqdm(total=self.totals[i]/self.chunk_sizes[i]))
+            else:
+                self.bars.append(tqdm_notebook(total=self.totals[i]/self.chunk_sizes[i]))
 
     def close(self):
         """ Close all progress bar(s) """
