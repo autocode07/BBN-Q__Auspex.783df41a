@@ -269,9 +269,6 @@ class DataStreamDescriptor(object):
                 dims.append(len(a.points))
         return dims
 
-    def tuple_width(self):
-        return sum([a.tuple_width() for a in self.axes])
-
     def dims(self):
         dims = []
 
@@ -308,13 +305,6 @@ class DataStreamDescriptor(object):
         else:
             logger.warning("DataStreamDescriptor has no pure DataAxis. Return None.")
             return None
-
-    def axis_data_type(self, with_metadata=False, excluding_axis=None):
-        dtype = []
-        for a in self.axes:
-            if a.name != excluding_axis:
-                dtype.extend(a.data_type(with_metadata=with_metadata))
-        return dtype
 
     def tuples(self, as_structured_array=True):
         """Returns a list of all tuples visited by the sweeper. Should only
@@ -410,35 +400,6 @@ class DataStreamDescriptor(object):
         if axis_name not in names:
             raise Exception("Couldn't pop axis {} from descriptor, it probably doesn't exist.".format(axis_name))
         return self.axes.pop(names.index(axis_name))
-
-    def num_points_through_axis(self, axis_name):
-        if type(axis_name) is int:
-            axis_num = axis_name
-        else:
-            axis_num = self.axis_num(axis_name)
-
-        # if False in [a.refine_func is None for a in self.axes[axis_num:]]:
-        #     raise Exception("Cannot call num_points_through_axis with interior adaptive sweeps.")
-
-        if axis_num >= len(self.axes):
-            return 0
-        elif len(self.axes) == 1:
-            return self.axes[0].num_points()
-        else:
-            return reduce(lambda x,y: x*y, [a.num_points() for a in self.axes[axis_num:]])
-
-    def num_new_points_through_axis(self, axis_name):
-        if type(axis_name) is int:
-            axis_num = axis_name
-        else:
-            axis_num = self.axis_num(axis_name)
-
-        if axis_num >= len(self.axes):
-            return 0
-        elif len(self.axes) == 1:
-            return self.axes[0].num_new_points
-        else:
-            return self.axes[axis_num].num_new_points * reduce(lambda x,y: x*y, [a.num_points() for a in self.axes[axis_num+1:]])
 
     def __repr__(self):
         return "<DataStreamDescriptor(num_dims={}, num_points={})>".format(
